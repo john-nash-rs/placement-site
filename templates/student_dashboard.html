@@ -1,0 +1,446 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard - NIET MCA Placement Portal{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Header Section -->
+    <div class="bg-white shadow">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="py-6">
+                <div class="md:flex md:items-center md:justify-between">
+                    <div class="flex-1 min-w-0">
+                        <div class="flex items-center">
+                            <div class="flex-shrink-0">
+                                <div class="h-12 w-12 bg-blue-100 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-graduate text-blue-600 text-xl"></i>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h2 class="text-2xl font-bold leading-7 text-gray-900 sm:text-3xl">
+                                    Welcome, {{ student.name }}
+                                </h2>
+                                <div class="mt-1 flex flex-col sm:flex-row sm:flex-wrap sm:space-x-6">
+                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-id-card mr-2"></i>
+                                        {{ student.roll_number }}
+                                    </div>
+                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-calendar-alt mr-2"></i>
+                                        Semester {{ student.semester }}
+                                    </div>
+                                    {% if student.cgpa %}
+                                    <div class="mt-2 flex items-center text-sm text-gray-500">
+                                        <i class="fas fa-chart-line mr-2"></i>
+                                        CGPA: {{ student.cgpa }}
+                                    </div>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-6 flex space-x-3 md:mt-0 md:ml-4">
+                        <a href="{{ url_for('profile') }}" class="inline-flex items-center px-4 py-2 border border-gray-300 rounded-md shadow-sm text-sm font-medium text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <i class="fas fa-edit mr-2"></i>
+                            Edit Profile
+                        </a>
+                        <a href="{{ url_for('jobs') }}" class="inline-flex items-center px-4 py-2 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                            <i class="fas fa-search mr-2"></i>
+                            Browse Jobs
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <!-- Quick Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-file-alt text-blue-500 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Applications</dt>
+                                <dd class="text-lg font-medium text-gray-900">{{ my_applications|length }}</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-check-circle text-green-500 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Selected</dt>
+                                <dd class="text-lg font-medium text-gray-900">
+                                    {{ my_applications | selectattr("status", "equalto", "selected") | list | length }}
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-clock text-yellow-500 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Pending</dt>
+                                <dd class="text-lg font-medium text-gray-900">
+                                    {{ my_applications | selectattr("status", "equalto", "applied") | list | length }}
+                                </dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-white overflow-hidden shadow rounded-lg">
+                <div class="p-5">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0">
+                            <i class="fas fa-briefcase text-purple-500 text-2xl"></i>
+                        </div>
+                        <div class="ml-5 w-0 flex-1">
+                            <dl>
+                                <dt class="text-sm font-medium text-gray-500 truncate">Available Jobs</dt>
+                                <dd class="text-lg font-medium text-gray-900">{{ recent_jobs|length }}+</dd>
+                            </dl>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Completion Alert -->
+        {% if not student.resume_filename or not student.skills or student.skills == '[]' %}
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-8">
+            <div class="flex">
+                <div class="flex-shrink-0">
+                    <i class="fas fa-exclamation-triangle text-yellow-400 text-lg"></i>
+                </div>
+                <div class="ml-3">
+                    <p class="text-sm text-yellow-700">
+                        <strong>Complete your profile to increase your chances of getting hired!</strong>
+                        <br>
+                        Missing: 
+                        {% if not student.resume_filename %}Resume upload, {% endif %}
+                        {% if not student.skills or student.skills == '[]' %}Skills information, {% endif %}
+                        {% if not student.linkedin %}LinkedIn profile, {% endif %}
+                        {% if not student.github %}GitHub profile{% endif %}
+                    </p>
+                    <div class="mt-4">
+                        <div class="-mx-2 -my-1.5 flex">
+                            <a href="{{ url_for('profile') }}" class="bg-yellow-50 px-2 py-1.5 rounded-md text-sm font-medium text-yellow-800 hover:bg-yellow-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-yellow-50 focus:ring-yellow-600">
+                                Complete Profile
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Recent Job Opportunities -->
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">
+                            <i class="fas fa-briefcase mr-2 text-blue-600"></i>
+                            Recent Job Opportunities
+                        </h3>
+                        <a href="{{ url_for('jobs') }}" class="text-sm font-medium text-blue-600 hover:text-blue-500">
+                            View All <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="px-4 py-5 sm:p-6">
+                    {% if recent_jobs %}
+                        <div class="space-y-4">
+                            {% for job in recent_jobs %}
+                            <div class="border border-gray-200 rounded-lg p-4 hover:bg-gray-50 transition-colors">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-medium text-gray-900">{{ job.title }}</h4>
+                                        <p class="text-sm text-gray-600 flex items-center mt-1">
+                                            <i class="fas fa-building mr-2"></i>
+                                            {{ job.company.name }}
+                                        </p>
+                                        <div class="mt-2 flex flex-wrap items-center text-sm text-gray-500 gap-4">
+                                            {% if job.location %}
+                                            <span class="flex items-center">
+                                                <i class="fas fa-map-marker-alt mr-1"></i>
+                                                {{ job.location }}
+                                            </span>
+                                            {% endif %}
+                                            {% if job.salary_min and job.salary_max %}
+                                            <span class="flex items-center">
+                                                <i class="fas fa-rupee-sign mr-1"></i>
+                                                ₹{{ job.salary_min }}L - ₹{{ job.salary_max }}L
+                                            </span>
+                                            {% endif %}
+                                            <span class="flex items-center">
+                                                <i class="fas fa-calendar mr-1"></i>
+                                                {{ job.created_at.strftime('%b %d') }}
+                                            </span>
+                                        </div>
+                                        {% if job.required_skills %}
+                                        <div class="mt-2">
+                                            {% set skills = job.required_skills | from_json %}
+                                            {% for skill in skills[:3] %}
+                                            <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 mr-2">
+                                                {{ skill }}
+                                            </span>
+                                            {% endfor %}
+                                            {% if skills|length > 3 %}
+                                            <span class="text-xs text-gray-500">+{{ skills|length - 3 }} more</span>
+                                            {% endif %}
+                                        </div>
+                                        {% endif %}
+                                    </div>
+                                    <div class="flex flex-col space-y-2 ml-4">
+                                        <a href="{{ url_for('job_detail', job_id=job.id) }}" 
+                                           class="inline-flex items-center px-3 py-2 border border-gray-300 shadow-sm text-sm leading-4 font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                            <i class="fas fa-eye mr-2"></i>
+                                            View
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-8">
+                            <i class="fas fa-briefcase text-gray-300 text-4xl mb-4"></i>
+                            <p class="text-gray-500">No job opportunities available for your semester yet.</p>
+                            <p class="text-sm text-gray-400 mt-2">Check back later for new postings!</p>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- My Recent Applications -->
+            <div class="bg-white shadow rounded-lg">
+                <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <h3 class="text-lg leading-6 font-medium text-gray-900">
+                            <i class="fas fa-file-alt mr-2 text-green-600"></i>
+                            My Recent Applications
+                        </h3>
+                        <a href="{{ url_for('my_applications') }}" class="text-sm font-medium text-blue-600 hover:text-blue-500">
+                            View All <i class="fas fa-arrow-right ml-1"></i>
+                        </a>
+                    </div>
+                </div>
+                <div class="px-4 py-5 sm:p-6">
+                    {% if my_applications %}
+                        <div class="space-y-4">
+                            {% for application in my_applications %}
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-start justify-between">
+                                    <div class="flex-1">
+                                        <h4 class="text-lg font-medium text-gray-900">{{ application.job.title }}</h4>
+                                        <p class="text-sm text-gray-600 flex items-center mt-1">
+                                            <i class="fas fa-building mr-2"></i>
+                                            {{ application.job.company.name }}
+                                        </p>
+                                        <div class="mt-2 flex items-center text-sm text-gray-500">
+                                            <i class="fas fa-calendar mr-2"></i>
+                                            Applied on {{ application.applied_at.strftime('%b %d, %Y') }}
+                                        </div>
+                                    </div>
+                                    <div class="flex flex-col items-end space-y-2">
+                                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium
+                                            {% if application.status == 'applied' %}bg-blue-100 text-blue-800
+                                            {% elif application.status == 'shortlisted' %}bg-yellow-100 text-yellow-800
+                                            {% elif application.status == 'interview' %}bg-purple-100 text-purple-800
+                                            {% elif application.status == 'selected' %}bg-green-100 text-green-800
+                                            {% elif application.status == 'rejected' %}bg-red-100 text-red-800
+                                            {% endif %}">
+                                            {% if application.status == 'applied' %}<i class="fas fa-clock mr-1"></i>Applied
+                                            {% elif application.status == 'shortlisted' %}<i class="fas fa-star mr-1"></i>Shortlisted
+                                            {% elif application.status == 'interview' %}<i class="fas fa-calendar-check mr-1"></i>Interview
+                                            {% elif application.status == 'selected' %}<i class="fas fa-check-circle mr-1"></i>Selected
+                                            {% elif application.status == 'rejected' %}<i class="fas fa-times-circle mr-1"></i>Rejected
+                                            {% endif %}
+                                        </span>
+                                        <a href="{{ url_for('job_detail', job_id=application.job.id) }}" 
+                                           class="text-sm text-blue-600 hover:text-blue-500">
+                                            View Details <i class="fas fa-external-link-alt ml-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    {% else %}
+                        <div class="text-center py-8">
+                            <i class="fas fa-file-alt text-gray-300 text-4xl mb-4"></i>
+                            <p class="text-gray-500">You haven't applied to any jobs yet.</p>
+                            <div class="mt-4">
+                                <a href="{{ url_for('jobs') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                                    <i class="fas fa-search mr-2"></i>
+                                    Browse Jobs
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Student Profile Summary -->
+        <div class="mt-8 bg-white shadow rounded-lg">
+            <div class="px-4 py-5 sm:px-6 border-b border-gray-200">
+                <h3 class="text-lg leading-6 font-medium text-gray-900">
+                    <i class="fas fa-user mr-2 text-indigo-600"></i>
+                    Profile Summary
+                </h3>
+            </div>
+            <div class="px-4 py-5 sm:p-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Contact Information -->
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-900 mb-3">Contact Information</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-envelope w-4 mr-2"></i>
+                                {{ student.user.email }}
+                            </div>
+                            {% if student.phone %}
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-phone w-4 mr-2"></i>
+                                {{ student.phone }}
+                            </div>
+                            {% endif %}
+                            {% if student.linkedin %}
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fab fa-linkedin w-4 mr-2"></i>
+                                <a href="{{ student.linkedin }}" target="_blank" class="text-blue-600 hover:text-blue-500">LinkedIn Profile</a>
+                            </div>
+                            {% endif %}
+                            {% if student.github %}
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fab fa-github w-4 mr-2"></i>
+                                <a href="{{ student.github }}" target="_blank" class="text-blue-600 hover:text-blue-500">GitHub Profile</a>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-900 mb-3">Skills</h4>
+                        {% if student.skills and student.skills != '[]' %}
+                            {% set skills = student.skills | from_json %}
+                            <div class="flex flex-wrap gap-2">
+                                {% for skill in skills %}
+                                <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-indigo-100 text-indigo-800">
+                                    {{ skill }}
+                                </span>
+                                {% endfor %}
+                            </div>
+                        {% else %}
+                            <p class="text-sm text-gray-500 italic">No skills added yet</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Academic Info -->
+                    <div>
+                        <h4 class="text-sm font-medium text-gray-900 mb-3">Academic Information</h4>
+                        <div class="space-y-2">
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-graduation-cap w-4 mr-2"></i>
+                                MCA Semester {{ student.semester }}
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-id-card w-4 mr-2"></i>
+                                {{ student.roll_number }}
+                            </div>
+                            {% if student.cgpa %}
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-chart-line w-4 mr-2"></i>
+                                CGPA: {{ student.cgpa }}
+                            </div>
+                            {% endif %}
+                            {% if student.resume_filename %}
+                            <div class="flex items-center text-sm text-gray-600">
+                                <i class="fas fa-file-pdf w-4 mr-2"></i>
+                                <span class="text-green-600">Resume uploaded</span>
+                            </div>
+                            {% else %}
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-file-pdf w-4 mr-2"></i>
+                                <span>No resume uploaded</span>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projects -->
+                {% if student.projects and student.projects != '[]' %}
+                    {% set projects = student.projects | from_json %}
+                    <div class="mt-6 pt-6 border-t border-gray-200">
+                        <h4 class="text-sm font-medium text-gray-900 mb-3">Recent Projects</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            {% for project in projects[:4] %}
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <h5 class="font-medium text-gray-900">{{ project.title }}</h5>
+                                <p class="text-sm text-gray-600 mt-1">{{ project.description[:100] }}{% if project.description|length > 100 %}...{% endif %}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% if projects|length > 4 %}
+                        <p class="text-sm text-gray-500 mt-2">+ {{ projects|length - 4 }} more projects</p>
+                        {% endif %}
+                    </div>
+                {% endif %}
+
+                <div class="mt-6 pt-6 border-t border-gray-200">
+                    <a href="{{ url_for('profile') }}" class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
+                        <i class="fas fa-edit mr-2"></i>
+                        Update Profile
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add any interactive functionality here
+    console.log('Student Dashboard loaded for {{ student.name }}');
+    
+    // Auto-refresh application status (optional)
+    // This could be used to periodically check for updates
+    /*
+    setInterval(function() {
+        // Fetch updated application status
+        fetch('/api/application-status')
+            .then(response => response.json())
+            .then(data => {
+                // Update UI with new status
+            });
+    }, 300000); // 5 minutes
+    */
+});
+</script>
+{% endblock %}

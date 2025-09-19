@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Register - NIET MCA Placement Portal{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50 py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto">
+        <div class="text-center mb-8">
+            <div class="mx-auto h-12 w-12 bg-blue-600 rounded-lg flex items-center justify-center">
+                <i class="fas fa-user-plus text-white text-2xl"></i>
+            </div>
+            <h2 class="mt-6 text-3xl font-extrabold text-gray-900">Create your account</h2>
+            <p class="mt-2 text-sm text-gray-600">Join NIET MCA Placement Portal</p>
+        </div>
+
+        <div class="bg-white py-8 px-6 shadow rounded-lg">
+            <form action="{{ url_for('register') }}" method="POST" id="registrationForm">
+                <!-- Role Selection -->
+                <div class="mb-6">
+                    <label class="text-base font-medium text-gray-900">I am registering as:</label>
+                    <div class="mt-4 space-y-4">
+                        <div class="flex items-center">
+                            <input id="student" name="role" type="radio" value="student" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500" checked>
+                            <label for="student" class="ml-3 block text-sm font-medium text-gray-700">
+                                <i class="fas fa-graduation-cap mr-2 text-blue-600"></i>Student (MCA)
+                            </label>
+                        </div>
+                        <div class="flex items-center">
+                            <input id="company" name="role" type="radio" value="company" class="h-4 w-4 text-blue-600 border-gray-300 focus:ring-blue-500">
+                            <label for="company" class="ml-3 block text-sm font-medium text-gray-700">
+                                <i class="fas fa-building mr-2 text-green-600"></i>Company/Recruiter
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Common Fields -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-gray-700">Email Address *</label>
+                        <input type="email" name="email" id="email" required
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-gray-700">Password *</label>
+                        <input type="password" name="password" id="password" required minlength="6"
+                               class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                    </div>
+                </div>
+
+                <!-- Student Fields -->
+                <div id="studentFields" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="name" class="block text-sm font-medium text-gray-700">Full Name *</label>
+                            <input type="text" name="name" id="name" required
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="roll_number" class="block text-sm font-medium text-gray-700">Roll Number *</label>
+                            <input type="text" name="roll_number" id="roll_number" placeholder="e.g., MCA21001" required
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="semester" class="block text-sm font-medium text-gray-700">Current Semester *</label>
+                            <select name="semester" id="semester" required
+                                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                                <option value="">Select Semester</option>
+                                <option value="1">Semester 1</option>
+                                <option value="2">Semester 2</option>
+                                <option value="3">Semester 3</option>
+                                <option value="4">Semester 4</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="phone" class="block text-sm font-medium text-gray-700">Phone Number</label>
+                            <input type="tel" name="phone" id="phone" placeholder="+91-XXXXXXXXXX"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Company Fields -->
+                <div id="companyFields" class="space-y-6 hidden">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="company_name" class="block text-sm font-medium text-gray-700">Company Name *</label>
+                            <input type="text" name="company_name" id="company_name"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="contact_person" class="block text-sm font-medium text-gray-700">Contact Person *</label>
+                            <input type="text" name="contact_person" id="contact_person"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="industry" class="block text-sm font-medium text-gray-700">Industry</label>
+                            <input type="text" name="industry" id="industry" placeholder="e.g., Software, Finance, Healthcare"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                        <div>
+                            <label for="website" class="block text-sm font-medium text-gray-700">Website</label>
+                            <input type="url" name="website" id="website" placeholder="https://company.com"
+                                   class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="description" class="block text-sm font-medium text-gray-700">Company Description</label>
+                        <textarea name="description" id="description" rows="3" placeholder="Brief description of your company..."
+                                  class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"></textarea>
+                    </div>
+                </div>
+
+                <div class="mt-6">
+                    <button type="submit"
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+                        <i class="fas fa-user-plus mr-2"></i>
+                        Create Account
+                    </button>
+                </div>
+
+                <div class="mt-4 text-center">
+                    <p class="text-sm text-gray-600">
+                        Already have an account?
+                        <a href="{{ url_for('login') }}" class="font-medium text-blue-600 hover:text-blue-500">
+                            Sign in here
+                        </a>
+                    </p>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const roleRadios = document.querySelectorAll('input[name="role"]');
+    const studentFields = document.getElementById('studentFields');
+    const companyFields = document.getElementById('companyFields');
+
+    function toggleFields() {
+        const selectedRole = document.querySelector('input[name="role"]:checked').value;
+        
+        if (selectedRole === 'student') {
+            studentFields.classList.remove('hidden');
+            companyFields.classList.add('hidden');
+            
+            // Make student fields required
+            document.getElementById('name').required = true;
+            document.getElementById('roll_number').required = true;
+            document.getElementById('semester').required = true;
+            
+            // Make company fields not required
+            document.getElementById('company_name').required = false;
+            document.getElementById('contact_person').required = false;
+        } else {
+            studentFields.classList.add('hidden');
+            companyFields.classList.remove('hidden');
+            
+            // Make company fields required
+            document.getElementById('company_name').required = true;
+            document.getElementById('contact_person').required = true;
+            
+            // Make student fields not required
+            document.getElementById('name').required = false;
+            document.getElementById('roll_number').required = false;
+            document.getElementById('semester').required = false;
+        }
+    }
+
+    roleRadios.forEach(radio => {
+        radio.addEventListener('change', toggleFields);
+    });
+
+    // Initialize on page load
+    toggleFields();
+});
+</script>
+{% endblock %}

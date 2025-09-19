@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+
+{% block title %}Student Profile - NIET MCA Placement Portal{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Profile Header -->
+    <div class="bg-gradient-to-r from-blue-800 to-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between">
+                <div class="flex items-center space-x-6">
+                    <div class="w-24 h-24 bg-white bg-opacity-20 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user-graduate text-4xl text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold">{{ student.name }}</h1>
+                        <p class="text-blue-200 text-lg">Roll Number: {{ student.roll_number }}</p>
+                        <p class="text-blue-200">Semester {{ student.semester }} | CGPA: {{ student.cgpa or 'Not specified' }}</p>
+                    </div>
+                </div>
+                <button id="editProfileBtn" class="mt-4 md:mt-0 bg-white text-blue-800 px-6 py-2 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-edit mr-2"></i>Edit Profile
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Profile View Mode -->
+        <div id="profileView">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Basic Information -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b border-gray-200 pb-2">
+                            <i class="fas fa-user mr-2 text-blue-600"></i>Basic Information
+                        </h2>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600">Name</label>
+                                <p class="text-gray-800 font-medium">{{ student.name }}</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600">Roll Number</label>
+                                <p class="text-gray-800 font-medium">{{ student.roll_number }}</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600">Semester</label>
+                                <p class="text-gray-800 font-medium">{{ student.semester }}</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600">CGPA</label>
+                                <p class="text-gray-800 font-medium">{{ student.cgpa or 'Not specified' }}</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600">Phone</label>
+                                <p class="text-gray-800 font-medium">{{ student.phone or 'Not provided' }}</p>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-600">Email</label>
+                                <p class="text-gray-800 font-medium">{{ student.user.email }}</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Skills -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b border-gray-200 pb-2">
+                            <i class="fas fa-code mr-2 text-blue-600"></i>Skills
+                        </h2>
+                        <div class="flex flex-wrap gap-2">
+                            {% if student.skills %}
+                                {% set skills_list = student.skills | from_json %}
+                                {% for skill in skills_list %}
+                                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">{{ skill }}</span>
+                                {% endfor %}
+                            {% else %}
+                                <p class="text-gray-500 italic">No skills added yet</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Projects -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b border-gray-200 pb-2">
+                            <i class="fas fa-project-diagram mr-2 text-blue-600"></i>Projects
+                        </h2>
+                        {% if student.projects %}
+                            {% set projects_list = student.projects | from_json %}
+                            {% for project in projects_list %}
+                                <div class="border border-gray-200 rounded-lg p-4 mb-4 bg-gray-50">
+                                    <h3 class="font-semibold text-gray-800 mb-2">{{ project.title }}</h3>
+                                    <p class="text-gray-600 text-sm">{{ project.description }}</p>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-gray-500 italic">No projects added yet</p>
+                        {% endif %}
+                    </div>
+
+                    <!-- Publications -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4 border-b border-gray-200 pb-2">
+                            <i class="fas fa-book mr-2 text-blue-600"></i>Publications
+                        </h2>
+                        {% if student.publications %}
+                            {% set publications_list = student.publications | from_json %}
+                            {% for publication in publications_list %}
+                                <div class="border border-gray-200 rounded-lg p-4 mb-4 bg-gray-50">
+                                    <h3 class="font-semibold text-gray-800 mb-2">{{ publication.title }}</h3>
+                                    <p class="text-gray-600 text-sm"><strong>Journal:</strong> {{ publication.journal }}</p>
+                                </div>
+                            {% endfor %}
+                        {% else %}
+                            <p class="text-gray-500 italic">No publications added yet</p>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="lg:col-span-1">
+                    <!-- Social Links -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 mb-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 border-b border-gray-200 pb-2">
+                            <i class="fas fa-link mr-2 text-blue-600"></i>Links
+                        </h3>
+                        <div class="space-y-3">
+                            {% if student.linkedin %}
+                                <a href="{{ student.linkedin }}" target="_blank" class="flex items-center space-x-3 text-blue-600 hover:text-blue-800 transition-colors">
+                                    <i class="fab fa-linkedin text-xl"></i>
+                                    <span>LinkedIn Profile</span>
+                                </a>
+                            {% endif %}
+                            {% if student.github %}
+                                <a href="{{ student.github }}" target="_blank" class="flex items-center space-x-3 text-gray-800 hover:text-gray-600 transition-colors">
+                                    <i class="fab fa-github text-xl"></i>
+                                    <span>GitHub Profile</span>
+                                </a>
+                            {% endif %}
+                            {% if student.resume_filename %}
+                                <a href="{{ url_for('download_resume', filename=student.resume_filename) }}" class="flex items-center space-x-3 text-red-600 hover:text-red-800 transition-colors">
+                                    <i class="fas fa-file-pdf text-xl"></i>
+                                    <span>Download Resume</span>
+                                </a>
+                            {% endif %}
+                            {% if not (student.linkedin or student.github or student.resume_filename) %}
+                                <p class="text-gray-500 italic">No links added yet</p>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4 border-b border-gray-200 pb-2">
+                            <i class="fas fa-chart-bar mr-2 text-blue-600"></i>Quick Stats
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-gray-600">Profile Completeness</span>
+                                <span class="text-blue-600 font-medium">
+                                    {% set completion = 0 %}
+                                    {% if student.name %}{% set completion = completion + 15 %}{% endif %}
+                                    {% if student.phone %}{% set completion = completion + 10 %}{% endif %}
+                                    {% if student.skills %}{% set completion = completion + 20 %}{% endif %}
+                                    {% if student.cgpa %}{% set completion = completion + 15 %}{% endif %}
+                                    {% if student.linkedin %}{% set completion = completion + 10 %}{% endif %}
+                                    {% if student.github %}{% set completion = completion + 10 %}{% endif %}
+                                    {% if student.resume_filename %}{% set completion = completion + 20 %}{% endif %}
+                                    {{ completion }}%
+                                </span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-2">
+                                <div class="bg-blue-600 h-2 rounded-full" style="width: {{ completion }}%"></div>
+                            </div>
+                            <div class="text-sm text-gray-500">
+                                Complete your profile to increase visibility to recruiters
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Edit Mode -->
+        <div id="profileEdit" class="hidden">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Edit Profile</h2>
+                        <div class="space-x-3">
+                            <button type="button" id="cancelEditBtn" class="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
+                                Cancel
+                            </button>
+                            <button type="submit" class="px-6 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors">
+                                Save Changes
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <!-- Basic Information -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-gray-800 border-b border-gray-200 pb-2">Basic Information</h3>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" name="name" value="{{ student.name }}" required 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Phone Number</label>
+                                <input type="tel" name="phone" value="{{ student.phone or '' }}" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">CGPA</label>
+                                <input type="number" name="cgpa" value="{{ student.cgpa or '' }}" step="0.01" min="0" max="10" 
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">LinkedIn Profile</label>
+                                <input type="url" name="linkedin" value="{{ student.linkedin or '' }}" placeholder="https://linkedin.com/in/yourprofile"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">GitHub Profile</label>
+                                <input type="url" name="github" value="{{ student.github or '' }}" placeholder="https://github.com/yourusername"
+                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            </div>
+                        </div>
+
+                        <!-- Skills and Additional Info -->
+                        <div class="space-y-4">
+                            <h3 class="text-lg font-semibold text-gray-800 border-b border-gray-200 pb-2">Skills & Additional Info</h3>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Skills</label>
+                                <textarea name="skills" rows="3" placeholder="Enter skills separated by commas (e.g., Python, JavaScript, SQL)"
+                                          class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{% if student.skills %}{{ (student.skills | from_json) | join(', ') }}{% endif %}</textarea>
+                                <p class="text-xs text-gray-500 mt-1">Separate skills with commas</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Projects Section -->
+                    <div class="mt-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Projects</h3>
+                            <button type="button" id="addProjectBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>Add Project
+                            </button>
+                        </div>
+                        
+                        <div id="projectsContainer">
+                            {% if student.projects %}
+                                {% set projects_list = student.projects | from_json %}
+                                {% for project in projects_list %}
+                                    <div class="project-item border border-gray-300 rounded-lg p-4 mb-4 bg-gray-50">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Project Title</label>
+                                                <input type="text" name="project_title" value="{{ project.title }}" 
+                                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                            </div>
+                                            <div class="flex items-end">
+                                                <button type="button" class="remove-project-btn bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                                    <i class="fas fa-trash"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                        <div class="mt-4">
+                                            <label class="block text-sm font-medium text-gray-700 mb-2">Project Description</label>
+                                            <textarea name="project_description" rows="3" 
+                                                      class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">{{ project.description }}</textarea>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <!-- Publications Section -->
+                    <div class="mt-8">
+                        <div class="flex justify-between items-center mb-4">
+                            <h3 class="text-lg font-semibold text-gray-800">Publications</h3>
+                            <button type="button" id="addPublicationBtn" class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                <i class="fas fa-plus mr-2"></i>Add Publication
+                            </button>
+                        </div>
+                        
+                        <div id="publicationsContainer">
+                            {% if student.publications %}
+                                {% set publications_list = student.publications | from_json %}
+                                {% for publication in publications_list %}
+                                    <div class="publication-item border border-gray-300 rounded-lg p-4 mb-4 bg-gray-50">
+                                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Publication Title</label>
+                                                <input type="text" name="publication_title" value="{{ publication.title }}" 
+                                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                            </div>
+                                            <div>
+                                                <label class="block text-sm font-medium text-gray-700 mb-2">Journal/Conference</label>
+                                                <input type="text" name="publication_journal" value="{{ publication.journal }}" 
+                                                       class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                                            </div>
+                                        </div>
+                                        <div class="mt-4 flex justify-end">
+                                            <button type="button" class="remove-publication-btn bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const editBtn = document.getElementById('editProfileBtn');
+    const cancelBtn = document.getElementById('cancelEditBtn');
+    const profileView = document.getElementById('profileView');
+    const profileEdit = document.getElementById('profileEdit');
+    
+    // Toggle between view and edit mode
+    editBtn.addEventListener('click', function() {
+        profileView.classList.add('hidden');
+        profileEdit.classList.remove('hidden');
+    });
+    
+    cancelBtn.addEventListener('click', function() {
+        profileView.classList.remove('hidden');
+        profileEdit.classList.add('hidden');
+    });
+    
+    // Add project functionality
+    document.getElementById('addProjectBtn').addEventListener('click', function() {
+        const container = document.getElementById('projectsContainer');
+        const projectDiv = document.createElement('div');
+        projectDiv.className = 'project-item border border-gray-300 rounded-lg p-4 mb-4 bg-gray-50';
+        projectDiv.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Project Title</label>
+                    <input type="text" name="project_title" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div class="flex items-end">
+                    <button type="button" class="remove-project-btn bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                        <i class="fas fa-trash"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="mt-4">
+                <label class="block text-sm font-medium text-gray-700 mb-2">Project Description</label>
+                <textarea name="project_description" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"></textarea>
+            </div>
+        `;
+        container.appendChild(projectDiv);
+        
+        // Add remove functionality to new project
+        projectDiv.querySelector('.remove-project-btn').addEventListener('click', function() {
+            projectDiv.remove();
+        });
+    });
+    
+    // Add publication functionality
+    document.getElementById('addPublicationBtn').addEventListener('click', function() {
+        const container = document.getElementById('publicationsContainer');
+        const publicationDiv = document.createElement('div');
+        publicationDiv.className = 'publication-item border border-gray-300 rounded-lg p-4 mb-4 bg-gray-50';
+        publicationDiv.innerHTML = `
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Publication Title</label>
+                    <input type="text" name="publication_title" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Journal/Conference</label>
+                    <input type="text" name="publication_journal" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                </div>
+            </div>
+            <div class="mt-4 flex justify-end">
+                <button type="button" class="remove-publication-btn bg-red-600 text-white px-4 py-2 rounded-lg hover:bg-red-700 transition-colors">
+                    <i class="fas fa-trash"></i>
+                </button>
+            </div>
+        `;
+        container.appendChild(publicationDiv);
+        
+        // Add remove functionality to new publication
+        publicationDiv.querySelector('.remove-publication-btn').addEventListener('click', function() {
+            publicationDiv.remove();
+        });
+    });
+    
+    // Remove existing projects and publications
+    document.querySelectorAll('.remove-project-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            btn.closest('.project-item').remove();
+        });
+    });
+    
+    document.querySelectorAll('.remove-publication-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            btn.closest('.publication-item').remove();
+        });
+    });
+});
+</script>
+{% endblock %}

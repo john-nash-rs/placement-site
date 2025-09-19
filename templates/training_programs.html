@@ -1,0 +1,386 @@
+{% extends "base.html" %}
+
+{% block title %}Training Programs - NIET MCA Placement Portal{% endblock %}
+
+{% block content %}
+<div class="min-h-screen bg-gray-50">
+    <!-- Hero Section -->
+    <div class="bg-gradient-to-r from-blue-800 to-blue-600 text-white">
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <div class="text-center">
+                <h1 class="text-4xl font-bold mb-4">Training Programs</h1>
+                <p class="text-xl text-blue-200 mb-8">Enhance your skills and boost your career prospects with our curated training programs</p>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <div class="bg-white bg-opacity-20 px-6 py-3 rounded-lg">
+                        <i class="fas fa-code text-2xl mb-2 block"></i>
+                        <span class="text-sm font-medium">Technical Skills</span>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-6 py-3 rounded-lg">
+                        <i class="fas fa-briefcase text-2xl mb-2 block"></i>
+                        <span class="text-sm font-medium">Professional Development</span>
+                    </div>
+                    <div class="bg-white bg-opacity-20 px-6 py-3 rounded-lg">
+                        <i class="fas fa-certificate text-2xl mb-2 block"></i>
+                        <span class="text-sm font-medium">Industry Certifications</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 py-8">
+        <!-- Recommended Platform -->
+        <div class="mb-12">
+            <div class="bg-gradient-to-r from-purple-600 to-blue-600 text-white rounded-xl shadow-lg overflow-hidden">
+                <div class="p-8">
+                    <div class="flex flex-col lg:flex-row items-center justify-between">
+                        <div class="lg:w-2/3 mb-6 lg:mb-0">
+                            <div class="flex items-center mb-4">
+                                <div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center mr-4">
+                                    <i class="fas fa-graduation-cap text-purple-600 text-xl"></i>
+                                </div>
+                                <h2 class="text-3xl font-bold">SkillCaptain</h2>
+                            </div>
+                            <p class="text-purple-100 mb-4 text-lg">Discover industry-relevant courses designed to make you job-ready. SkillCaptain offers comprehensive programs with live sessions, expert guidance, and placement assistance to boost your career prospects.</p>
+                            <div class="flex flex-wrap gap-3 mb-6">
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Live Sessions</span>
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Industry Experts</span>
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Placement Support</span>
+                                <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Certification</span>
+                            </div>
+                        </div>
+                        <div class="lg:w-1/3 text-center">
+                            <a href="https://skillcaptain.ai" target="_blank" class="inline-block bg-white text-purple-600 font-bold py-4 px-8 rounded-lg hover:bg-gray-100 transition-colors shadow-lg">
+                                <i class="fas fa-external-link-alt mr-2"></i>
+                                Explore SkillCaptain
+                            </a>
+                            <p class="text-purple-200 text-sm mt-3">Professional courses for career growth</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SkillCaptain Courses Section -->
+        <div class="mb-12">
+            <div class="flex items-center justify-between mb-6">
+                <h2 class="text-2xl font-bold text-gray-800">
+                    <i class="fas fa-star text-yellow-500 mr-2"></i>
+                    Recommended SkillCaptain Courses
+                </h2>
+                <a href="https://skillcaptain.ai/courses" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium">
+                    View All Courses <i class="fas fa-arrow-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Full Stack Development -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-code text-blue-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Full Stack Development</h3>
+                                <p class="text-sm text-gray-600">MERN & MEAN Stack</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Master frontend and backend development with React, Node.js, MongoDB, and more. Build complete web applications from scratch.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Node.js</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">MongoDB</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>12 weeks
+                            </span>
+                            <a href="https://skillcaptain.ai/courses/full-stack" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                Learn More <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Science & Analytics -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-r from-green-500 to-teal-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-chart-bar text-green-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Data Science & Analytics</h3>
+                                <p class="text-sm text-gray-600">Python & Machine Learning</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Learn data analysis, visualization, and machine learning with Python. Work on real-world projects and datasets.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-yellow-100 text-yellow-800 px-2 py-1 rounded text-xs">Python</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Pandas</span>
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Scikit-learn</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>10 weeks
+                            </span>
+                            <a href="https://skillcaptain.ai/courses/data-science" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                Learn More <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DevOps & Cloud -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-r from-orange-500 to-red-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-cloud text-orange-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">DevOps & Cloud Computing</h3>
+                                <p class="text-sm text-gray-600">AWS & Docker</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Master cloud platforms, containerization, and deployment pipelines. Learn AWS, Docker, and Kubernetes.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-orange-100 text-orange-800 px-2 py-1 rounded text-xs">AWS</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Docker</span>
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Kubernetes</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>8 weeks
+                            </span>
+                            <a href="https://skillcaptain.ai/courses/devops" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                Learn More <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile App Development -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-r from-purple-500 to-pink-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-mobile-alt text-purple-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Mobile App Development</h3>
+                                <p class="text-sm text-gray-600">React Native & Flutter</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Build cross-platform mobile applications using React Native and Flutter. Deploy to App Store and Play Store.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">React Native</span>
+                            <span class="bg-cyan-100 text-cyan-800 px-2 py-1 rounded text-xs">Flutter</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Dart</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>10 weeks
+                            </span>
+                            <a href="https://skillcaptain.ai" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                Learn More <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cybersecurity -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-r from-red-500 to-pink-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-shield-alt text-red-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">Cybersecurity Fundamentals</h3>
+                                <p class="text-sm text-gray-600">Ethical Hacking & Security</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Learn cybersecurity essentials, ethical hacking techniques, and security best practices for modern applications.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-red-100 text-red-800 px-2 py-1 rounded text-xs">Penetration Testing</span>
+                            <span class="bg-gray-100 text-gray-800 px-2 py-1 rounded text-xs">Network Security</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Web Security</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>8 weeks
+                            </span>
+                            <a href="https://skillcaptain.ai" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                Learn More <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UI/UX Design -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition-shadow">
+                    <div class="bg-gradient-to-r from-pink-500 to-purple-600 h-2"></div>
+                    <div class="p-6">
+                        <div class="flex items-center mb-4">
+                            <div class="w-12 h-12 bg-pink-100 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fas fa-palette text-pink-600 text-xl"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-semibold text-gray-800">UI/UX Design</h3>
+                                <p class="text-sm text-gray-600">Figma & Design Thinking</p>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4">Master user interface and user experience design principles. Create stunning designs using modern tools and techniques.</p>
+                        <div class="flex flex-wrap gap-2 mb-4">
+                            <span class="bg-purple-100 text-purple-800 px-2 py-1 rounded text-xs">Figma</span>
+                            <span class="bg-blue-100 text-blue-800 px-2 py-1 rounded text-xs">Adobe XD</span>
+                            <span class="bg-green-100 text-green-800 px-2 py-1 rounded text-xs">Prototyping</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-500">
+                                <i class="fas fa-clock mr-1"></i>6 weeks
+                            </span>
+                            <a href="https://skillcaptain.com/courses/ui-ux" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                                Learn More <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- College Training Programs -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-university text-blue-600 mr-2"></i>
+                College Training Programs
+            </h2>
+            
+            <div class="space-y-6">
+                {% if training_programs %}
+                    {% for program in training_programs %}
+                        <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6">
+                            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center">
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-semibold text-gray-800 mb-2">{{ program.title }}</h3>
+                                    <p class="text-gray-600 mb-3">{{ program.description }}</p>
+                                    <div class="flex flex-wrap gap-4 text-sm text-gray-500">
+                                        {% if program.instructor %}
+                                            <span><i class="fas fa-user-tie mr-1"></i>{{ program.instructor }}</span>
+                                        {% endif %}
+                                        {% if program.duration %}
+                                            <span><i class="fas fa-clock mr-1"></i>{{ program.duration }}</span>
+                                        {% endif %}
+                                        {% if program.start_date %}
+                                            <span><i class="fas fa-calendar mr-1"></i>{{ program.start_date.strftime('%B %d, %Y') }}</span>
+                                        {% endif %}
+                                    </div>
+                                </div>
+                                <div class="mt-4 lg:mt-0 lg:ml-6">
+                                    {% if program.is_active %}
+                                        <span class="bg-green-100 text-green-800 px-4 py-2 rounded-lg font-medium">
+                                            <i class="fas fa-check-circle mr-1"></i>Active
+                                        </span>
+                                    {% else %}
+                                        <span class="bg-gray-100 text-gray-600 px-4 py-2 rounded-lg font-medium">
+                                            <i class="fas fa-clock mr-1"></i>Coming Soon
+                                        </span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-8 text-center">
+                        <i class="fas fa-calendar-alt text-4xl text-gray-400 mb-4"></i>
+                        <h3 class="text-lg font-medium text-gray-800 mb-2">No Training Programs Available</h3>
+                        <p class="text-gray-600">Check back later for upcoming training programs and workshops.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Additional Resources -->
+        <div class="mb-12">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-link text-blue-600 mr-2"></i>
+                Additional Learning Resources
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Free Resources -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-book-open text-green-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Free Courses</h3>
+                    <p class="text-gray-600 text-sm mb-4">Access free programming courses and tutorials</p>
+                    <a href="https://www.freecodecamp.org/" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                        FreeCodeCamp <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Coding Practice -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+                    <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-code text-blue-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Coding Practice</h3>
+                    <p class="text-gray-600 text-sm mb-4">Solve programming challenges and improve skills</p>
+                    <a href="https://leetcode.com/" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                        LeetCode <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Technical Blogs -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+                    <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-newspaper text-purple-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Tech Blogs</h3>
+                    <p class="text-gray-600 text-sm mb-4">Stay updated with latest technology trends</p>
+                    <a href="https://medium.com/topic/programming" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                        Medium <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                    </a>
+                </div>
+
+                <!-- Open Source -->
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 p-6 text-center">
+                    <div class="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fab fa-github text-gray-600 text-xl"></i>
+                    </div>
+                    <h3 class="font-semibold text-gray-800 mb-2">Open Source</h3>
+                    <p class="text-gray-600 text-sm mb-4">Contribute to open source projects</p>
+                    <a href="https://github.ai/re" target="_blank" class="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                        GitHub <i class="fas fa-external-link-alt ml-1 text-xs"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="bg-blue-600 text-white rounded-xl p-8 text-center">
+            <h2 class="text-2xl font-bold mb-4">Ready to Boost Your Career?</h2>
+            <p class="text-blue-100 mb-6 max-w-2xl mx-auto">
+                Don't wait! Start your learning journey today with industry-relevant courses and hands-on projects. 
+                Build the skills that employers are looking for.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="https://skillcaptain.ai" target="_blank" class="bg-white text-blue-600 font-bold py-3 px-8 rounded-lg hover:bg-gray-100 transition-colors">
+                    <i class="fas fa-rocket mr-2"></i>Start Learning with SkillCaptain
+                </a>
+                <a href="mailto:placement@niet.co.in" class="bg-blue-700 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-800 transition-colors border border-blue-500">
+                    <i class="fas fa-envelope mr-2"></i>Contact Placement Cell
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

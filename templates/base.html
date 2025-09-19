@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}NIET MCA Placement Portal{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        .niet-blue { background-color: #1e40af; }
+        .niet-light-blue { background-color: #3b82f6; }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-blue-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="{{ url_for('index') }}" class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-white rounded-lg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-blue-800 text-xl"></i>
+                        </div>
+                        <div class="text-white">
+                            <div class="font-bold text-lg">NIET MCA</div>
+                            <div class="text-xs text-blue-200">Placement Portal</div>
+                        </div>
+                    </a>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="{{ url_for('index') }}" class="text-white hover:text-blue-200 transition-colors">Home</a>
+                    {% if session.user_id %}
+                        <a href="{{ url_for('dashboard') }}" class="text-white hover:text-blue-200 transition-colors">Dashboard</a>
+                        <a href="{{ url_for('jobs') }}" class="text-white hover:text-blue-200 transition-colors">Jobs</a>
+                        {% if session.user_role == 'student' %}
+                            <a href="{{ url_for('my_applications') }}" class="text-white hover:text-blue-200 transition-colors">My Applications</a>
+                        {% endif %}
+                        <a href="{{ url_for('training_programs') }}" class="text-white hover:text-blue-200 transition-colors">Training</a>
+                        <a href="{{ url_for('profile') }}" class="text-white hover:text-blue-200 transition-colors">Profile</a>
+                        <a href="{{ url_for('logout') }}" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg transition-colors">Logout</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="text-white hover:text-blue-200 transition-colors">Login</a>
+                        <a href="{{ url_for('register') }}" class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg transition-colors">Register</a>
+                    {% endif %}
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-button" class="text-white">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-700 px-4 py-2">
+            <a href="{{ url_for('index') }}" class="block text-white hover:text-blue-200 py-2">Home</a>
+            {% if session.user_id %}
+                <a href="{{ url_for('dashboard') }}" class="block text-white hover:text-blue-200 py-2">Dashboard</a>
+                <a href="{{ url_for('jobs') }}" class="block text-white hover:text-blue-200 py-2">Jobs</a>
+                {% if session.user_role == 'student' %}
+                    <a href="{{ url_for('my_applications') }}" class="block text-white hover:text-blue-200 py-2">My Applications</a>
+                {% endif %}
+                <a href="{{ url_for('training_programs') }}" class="block text-white hover:text-blue-200 py-2">Training</a>
+                <a href="{{ url_for('profile') }}" class="block text-white hover:text-blue-200 py-2">Profile</a>
+                <a href="{{ url_for('logout') }}" class="block text-white hover:text-blue-200 py-2">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="block text-white hover:text-blue-200 py-2">Login</a>
+                <a href="{{ url_for('register') }}" class="block text-white hover:text-blue-200 py-2">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="max-w-7xl mx-auto px-4 mt-4">
+                {% for category, message in messages %}
+                    <div class="alert alert-{{ category }} mb-4 p-4 rounded-lg border-l-4 {% if category == 'error' %}bg-red-50 border-red-500 text-red-700{% elif category == 'success' %}bg-green-50 border-green-500 text-green-700{% elif category == 'warning' %}bg-yellow-50 border-yellow-500 text-yellow-700{% else %}bg-blue-50 border-blue-500 text-blue-700{% endif %}">
+                        <i class="fas {% if category == 'error' %}fa-exclamation-circle{% elif category == 'success' %}fa-check-circle{% elif category == 'warning' %}fa-exclamation-triangle{% else %}fa-info-circle{% endif %} mr-2"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-4">NIET Greater Noida</h3>
+                    <p class="text-gray-300 text-sm">Master of Computer Applications (MCA)</p>
+                    <p class="text-gray-300 text-sm">Affiliated to AKTU, Approved by AICTE</p>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="{{ url_for('jobs') }}" class="text-gray-300 hover:text-white">Job Opportunities</a></li>
+                        <li><a href="{{ url_for('training_programs') }}" class="text-gray-300 hover:text-white">Training Programs</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white">Contact Placement Cell</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Contact Info</h3>
+                    <p class="text-gray-300 text-sm">Email: placement@niet.co.in</p>
+                    <p class="text-gray-300 text-sm">Phone: +91-120-2323801</p>
+                    <p class="text-gray-300 text-sm">Greater Noida, UP</p>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2025 NIET MCA Placement Portal. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Auto-hide flash messages after 5 seconds
+        setTimeout(function() {
+            const alerts = document.querySelectorAll('.alert');
+            alerts.forEach(function(alert) {
+                alert.style.transition = 'opacity 0.5s';
+                alert.style.opacity = '0';
+                setTimeout(function() {
+                    alert.remove();
+                }, 500);
+            });
+        }, 5000);
+    </script>
+</body>
+</html>

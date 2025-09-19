@@ -1,0 +1,140 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-blue-800 to-blue-600 text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 text-center">
+        <h1 class="text-4xl md:text-6xl font-bold mb-6">NIET MCA Placement Portal</h1>
+        <p class="text-xl md:text-2xl mb-8 text-blue-100">Connecting MCA Students with Top Employers</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            {% if not session.user_id %}
+                <a href="{{ url_for('register') }}" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-colors">
+                    <i class="fas fa-user-plus mr-2"></i>Register Now
+                </a>
+                <a href="{{ url_for('login') }}" class="bg-transparent border-2 border-white hover:bg-white hover:text-blue-800 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-colors">
+                    <i class="fas fa-sign-in-alt mr-2"></i>Login
+                </a>
+            {% else %}
+                <a href="{{ url_for('dashboard') }}" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg text-lg font-semibold transition-colors">
+                    <i class="fas fa-tachometer-alt mr-2"></i>Go to Dashboard
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Stats Section -->
+<section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="p-6">
+                <div class="text-4xl font-bold text-blue-800 mb-2">{{ stats.total_students }}</div>
+                <div class="text-gray-600">MCA Students</div>
+            </div>
+            <div class="p-6">
+                <div class="text-4xl font-bold text-green-600 mb-2">{{ stats.total_companies }}</div>
+                <div class="text-gray-600">Partner Companies</div>
+            </div>
+            <div class="p-6">
+                <div class="text-4xl font-bold text-purple-600 mb-2">{{ stats.active_jobs }}</div>
+                <div class="text-gray-600">Active Jobs</div>
+            </div>
+            <div class="p-6">
+                <div class="text-4xl font-bold text-orange-600 mb-2">{{ stats.total_applications }}</div>
+                <div class="text-gray-600">Applications</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- About NIET MCA Section -->
+<section class="py-16 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <div class="text-center mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">About NIET MCA Program</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto">A comprehensive 2-year Master's program designed to create industry-ready IT professionals</p>
+        </div>
+        
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="w-16 h-16 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-graduation-cap text-blue-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Academic Excellence</h3>
+                <p class="text-gray-600">AKTU affiliated, AICTE approved program with industry-aligned curriculum</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="w-16 h-16 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-briefcase text-green-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Strong Placement Record</h3>
+                <p class="text-gray-600">114+ partner organizations with excellent placement opportunities</p>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md">
+                <div class="w-16 h-16 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                    <i class="fas fa-laptop-code text-purple-600 text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Research & Innovation</h3>
+                <p class="text-gray-600">Focus on projects, publications, and cutting-edge technology</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Announcements -->
+{% if announcements %}
+<section class="py-16 bg-white">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">Latest Announcements</h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for announcement in announcements %}
+            <div class="bg-gray-50 p-6 rounded-lg border-l-4 {% if announcement.priority == 'high' %}border-red-500{% elif announcement.priority == 'medium' %}border-yellow-500{% else %}border-blue-500{% endif %}">
+                <div class="flex items-center mb-2">
+                    <span class="px-2 py-1 text-xs font-semibold rounded {% if announcement.priority == 'high' %}bg-red-100 text-red-800{% elif announcement.priority == 'medium' %}bg-yellow-100 text-yellow-800{% else %}bg-blue-100 text-blue-800{% endif %}">
+                        {{ announcement.priority.title() }} Priority
+                    </span>
+                    <span class="text-gray-500 text-sm ml-auto">{{ announcement.created_at.strftime('%b %d') }}</span>
+                </div>
+                <h3 class="font-semibold text-lg mb-2">{{ announcement.title }}</h3>
+                <p class="text-gray-600 text-sm">{{ announcement.content[:100] }}{% if announcement.content|length > 100 %}...{% endif %}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- How it Works -->
+<section class="py-16 bg-blue-50">
+    <div class="max-w-7xl mx-auto px-4">
+        <h2 class="text-3xl font-bold text-center mb-12 text-gray-800">How It Works</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div class="text-center">
+                <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white font-bold text-2xl">1</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Create Profile</h3>
+                <p class="text-gray-600">Students create detailed profiles with skills, projects, and resume</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white font-bold text-2xl">2</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Browse & Apply</h3>
+                <p class="text-gray-600">Explore job opportunities from top companies and apply directly</p>
+            </div>
+            
+            <div class="text-center">
+                <div class="w-20 h-20 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-white font-bold text-2xl">3</span>
+                </div>
+                <h3 class="text-xl font-semibold mb-3">Get Placed</h3>
+                <p class="text-gray-600">Track applications and get placed in your dream company</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
